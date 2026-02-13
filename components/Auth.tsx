@@ -152,12 +152,12 @@ const Auth: React.FC<AuthProps> = ({ onLogin, type, setType }) => {
         };
       case 'outro':
         return {
-          bg: 'bg-emerald-50',
-          header: 'bg-emerald-600',
-          button: 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-200',
-          text: 'text-emerald-600',
-          focusRing: 'focus:ring-emerald-500/20 focus:border-emerald-500',
-          headerText: 'text-emerald-100'
+          bg: 'bg-purple-50',
+          header: 'bg-purple-600',
+          button: 'bg-purple-600 hover:bg-purple-700 shadow-purple-200',
+          text: 'text-purple-600',
+          focusRing: 'focus:ring-purple-500/20 focus:border-purple-500',
+          headerText: 'text-purple-100'
         };
       case 'feminino':
       default:

@@ -103,11 +103,11 @@ export const getThemeByGender = (gender: Gender): ThemeColors => {
       };
     case 'outro':
       return {
-        primary: 'bg-emerald-600',
-        secondary: 'text-emerald-600',
-        accent: 'border-emerald-200',
-        bgLight: 'bg-emerald-50',
-        textPrimary: 'text-emerald-900',
+        primary: 'bg-purple-600',
+        secondary: 'text-purple-600',
+        accent: 'border-purple-200',
+        bgLight: 'bg-purple-50',
+        textPrimary: 'text-purple-900',
       };
     case 'feminino':
     default:

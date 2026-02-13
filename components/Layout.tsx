@@ -56,17 +56,15 @@ const Layout: React.FC<LayoutProps> = ({ children, user, onLogout, setScreen }) 
           <h1 className={`text-xl font-extrabold tracking-tight ${theme.textPrimary}`}>RunMaps</h1>
         </div>
 
-        <div 
-          className="w-10 h-10 rounded-full bg-gray-200 border-2 border-white overflow-hidden shadow-sm cursor-pointer"
-          onClick={() => setScreen('profile')}
+        {/* Novo Botão Premium substituindo o Perfil no Header */}
+        <button 
+          onClick={() => setScreen('pricing')}
+          className={`${theme.primary} text-white px-4 py-2 rounded-xl font-black text-[10px] uppercase tracking-widest flex items-center gap-2 shadow-lg hover:scale-105 active:scale-95 transition-all`}
         >
-          <img 
-            src={`https://picsum.photos/seed/${user.name}/100/100`} 
-            alt="Profile" 
-            onError={(e) => { (e.target as HTMLImageElement).src = DEFAULT_AVATAR_IMAGE; }}
-            className="w-full h-full object-cover"
-          />
-        </div>
+          <CreditCard size={14} />
+          <span className="hidden sm:inline">Ver Planos</span>
+          <span className="sm:hidden">Planos</span>
+        </button>
       </header>
 
       {/* Sidebar Dropdown Menu */}
@@ -123,9 +121,19 @@ const Layout: React.FC<LayoutProps> = ({ children, user, onLogout, setScreen }) 
                 className={`w-full text-left p-5 rounded-[1.5rem] ${theme.bgLight} hover:brightness-95 transition-all border ${theme.accent} border-opacity-30 active:scale-[0.98] group/profile-card`}
               >
                 <div className="flex justify-between items-start">
-                  <div>
-                    <p className={`text-sm font-black mb-1 ${theme.secondary}`}>Olá, {user.name}!</p>
-                    <p className="text-xs text-gray-500 font-medium leading-tight">Pronto(a) para o treino de hoje?</p>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-white border border-gray-100 overflow-hidden shadow-sm">
+                       <img 
+                          src={`https://picsum.photos/seed/${user.name}/100/100`} 
+                          alt="Profile" 
+                          onError={(e) => { (e.target as HTMLImageElement).src = DEFAULT_AVATAR_IMAGE; }}
+                          className="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div>
+                      <p className={`text-sm font-black mb-0.5 ${theme.secondary}`}>Olá, {user.name}!</p>
+                      <p className="text-[10px] text-gray-500 font-bold uppercase tracking-tighter">Ver Perfil</p>
+                    </div>
                   </div>
                   {user.isPremium && (
                     <div className="bg-yellow-400 text-yellow-900 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-tighter">
@@ -203,7 +211,7 @@ const Layout: React.FC<LayoutProps> = ({ children, user, onLogout, setScreen }) 
               </ul>
             </div>
 
-            {/* Safety Section */}
+            {/* Support Section */}
             <div className="space-y-6">
               <h4 className="text-gray-800 font-black uppercase tracking-widest text-xs">Suporte</h4>
               <ul className="space-y-4">
