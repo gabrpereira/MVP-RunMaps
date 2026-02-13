@@ -1,8 +1,6 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 /**
  * Limpa o texto gerado pela IA para remover caracteres especiais de formatação Markdown
  * (como **, ##, _, etc) que podem poluir a interface visual.
@@ -28,6 +26,8 @@ function cleanAIRapport(text: string): string {
 
 export async function getSafetyInsight(routeName: string, location: string) {
   try {
+    // Create a new instance right before the call as per best practices for API key freshness
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: `Forneça 3 dicas rápidas de segurança específicas para corredores no local "${routeName}" em "${location}". O tom deve ser encorajador mas cauteloso. Responda apenas com o texto das dicas, sem usar formatação markdown como negrito ou hashtags. Responda em Português do Brasil de forma sucinta.`,

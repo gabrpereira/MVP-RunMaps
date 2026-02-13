@@ -7,10 +7,11 @@ import Dashboard from './components/Dashboard';
 import RouteDetail from './components/RouteDetail';
 import Profile from './components/Profile';
 import Pricing from './components/Pricing';
+import LandingPage from './components/LandingPage';
 import { getThemeByGender } from './constants';
 
 const App: React.FC = () => {
-  const [screen, setScreen] = useState<AppScreen>('login');
+  const [screen, setScreen] = useState<AppScreen>('landing');
   const [authType, setAuthType] = useState<'login' | 'register'>('login');
   const [user, setUser] = useState<User | null>(null);
   const [selectedRoute, setSelectedRoute] = useState<RunningRoute | null>(null);
@@ -33,7 +34,7 @@ const App: React.FC = () => {
   const handleLogout = () => {
     setUser(null);
     localStorage.removeItem('runmaps_user');
-    setScreen('login');
+    setScreen('landing');
     setSelectedRoute(null);
   };
 
@@ -57,18 +58,47 @@ const App: React.FC = () => {
 
   const theme = user ? getThemeByGender(user.gender) : getThemeByGender('feminino');
 
-  if (!user) {
-    return <Auth onLogin={handleLogin} type={authType} setType={setAuthType} />;
+  if (screen === 'landing') {
+    return (
+      <LandingPage 
+        onEnter={() => {
+          setAuthType('login');
+          setScreen('login');
+        }}
+        onStart={() => {
+          setAuthType('register');
+          setScreen('register');
+        }}
+      />
+    );
+  }
+
+  if (!user && (screen === 'login' || screen === 'register')) {
+    return (
+      <div className="relative">
+        <button 
+          onClick={() => setScreen('landing')}
+          className="absolute top-6 left-6 z-50 text-pink-600 font-bold flex items-center gap-2 hover:underline"
+        >
+          ← Voltar para Início
+        </button>
+        <Auth 
+          onLogin={handleLogin} 
+          type={screen === 'login' ? 'login' : 'register'} 
+          setType={(type) => setScreen(type as AppScreen)} 
+        />
+      </div>
+    );
   }
 
   return (
     <>
-      <Layout user={user} onLogout={handleLogout} setScreen={setScreen}>
+      <Layout user={user!} onLogout={handleLogout} setScreen={setScreen}>
         {screen === 'dashboard' && (
           <Dashboard 
             onSelectRoute={handleSelectRoute} 
             theme={theme} 
-            gender={user.gender} 
+            gender={user!.gender} 
           />
         )}
         {screen === 'route-detail' && selectedRoute && (
@@ -80,7 +110,7 @@ const App: React.FC = () => {
         )}
         {screen === 'profile' && (
           <Profile 
-            user={user} 
+            user={user!} 
             onUpdate={handleUpdateUser} 
             onBack={() => setScreen('dashboard')}
             theme={theme}
@@ -95,7 +125,7 @@ const App: React.FC = () => {
 
       {screen === 'pricing' && (
         <Pricing 
-          user={user}
+          user={user!}
           theme={theme}
           onBack={() => setScreen('dashboard')}
           onSubscribe={handleSubscribe}

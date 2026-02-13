@@ -27,7 +27,7 @@ export interface RunningRoute {
   };
 }
 
-export type AppScreen = 'login' | 'register' | 'dashboard' | 'route-detail' | 'profile' | 'pricing';
+export type AppScreen = 'landing' | 'login' | 'register' | 'dashboard' | 'route-detail' | 'profile' | 'pricing';
 
 export interface ThemeColors {
   primary: string;
