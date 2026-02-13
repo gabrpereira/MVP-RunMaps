@@ -1,0 +1,7 @@
+{
+  "name": "RunMaps - Corra com Segurança",
+  "description": "Um aplicativo social para encontrar rotas de corrida seguras, com design adaptativo baseado no gênero do usuário e informações detalhadas sobre policiamento e acessibilidade.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
