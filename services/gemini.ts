@@ -1,6 +1,4 @@
 
-import { GoogleGenAI } from "@google/genai";
-
 /**
  * Limpa o texto gerado pela IA para remover caracteres especiais de formatação Markdown
  * (como **, ##, _, etc) que podem poluir a interface visual.
@@ -26,18 +24,14 @@ function cleanAIRapport(text: string): string {
 
 export async function getSafetyInsight(routeName: string, location: string) {
   try {
-    // Create a new instance right before the call as per best practices for API key freshness
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
-      contents: `Forneça 3 dicas rápidas de segurança específicas para corredores no local "${routeName}" em "${location}". O tom deve ser encorajador mas cauteloso. Responda apenas com o texto das dicas, sem usar formatação markdown como negrito ou hashtags. Responda em Português do Brasil de forma sucinta.`,
-      config: {
-        temperature: 0.7,
-        topP: 0.9,
-      }
+    // A chamada ao Gemini roda em api/safety-insight.ts (server-side).
+    const res = await fetch('/api/safety-insight', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ routeName, location }),
     });
-
-    const rawText = response.text || "";
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { text: rawText } = await res.json();
     return cleanAIRapport(rawText);
   } catch (error) {
     console.error("Gemini Error:", error);
