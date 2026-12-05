@@ -38,7 +38,8 @@ const RouteDetail: React.FC<RouteDetailProps> = ({ route, onBack, theme }) => {
     window.scrollTo(0, 0);
   }, [route]);
 
-  const mapEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${process.env.API_KEY}&q=${route.coords ? `${route.coords.lat},${route.coords.lng}` : encodeURIComponent(route.name + ', ' + route.city + ', ' + route.state)}&zoom=15`;
+  // Embed sem chave de API: a GEMINI_API_KEY não pode ir para o navegador.
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${route.coords ? `${route.coords.lat},${route.coords.lng}` : encodeURIComponent(route.name + ', ' + route.city + ', ' + route.state)}&z=15&output=embed`;
   const externalMapUrl = `https://www.google.com/maps/search/?api=1&query=${route.coords ? `${route.coords.lat},${route.coords.lng}` : encodeURIComponent(route.name + ', ' + route.city + ', ' + route.state)}`;
 
   return (
